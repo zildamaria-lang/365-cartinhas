@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>365 cartas de amor ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Caveat:wght@500&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#fbe4ea;--papel:#fff1f4;--borda:#e5a9ba;--rosa:#a9496a;--tinta:#5c3443}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.6 Quicksand,sans-serif}
+main{max-width:1000px;margin:auto;padding:24px 16px 60px}
+header,h2{text-align:center}
+h1,h2{font-family:Parisienne,cursive;color:var(--rosa);font-weight:400;line-height:1.25}
+h1{font-size:clamp(2rem,7vw,3.4rem);margin:24px auto;max-width:18em}
+h2{font-size:2.2rem;margin:40px 0 12px}
+header p{max-width:36em;margin:auto}
+#contador{display:flex;justify-content:center;gap:18px;margin-top:24px;min-height:60px;flex-wrap:wrap}
+#contador b{display:block;font-size:1.7rem;color:var(--rosa);font-variant-numeric:tabular-nums}
+.folha{background:var(--papel);border:1px solid var(--borda);outline:1px solid var(--borda);outline-offset:-7px;border-radius:14px;padding:24px;max-width:640px;margin:auto}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input,select,textarea,button{font:inherit;font-size:17px;color:inherit;width:100%;border:1px solid var(--borda);border-radius:10px;padding:12px;background:#fff9fa}
+textarea{min-height:220px;resize:vertical;font:500 1.4rem/1.5 Caveat,cursive}
+button{cursor:pointer;min-height:50px}
+.principal{background:var(--rosa);color:#fff;margin-top:14px}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+#grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px}
+.carta{padding:0 0 8px;background:var(--papel);overflow:hidden;font-size:14px;transition:transform .25s}
+.carta:hover{transform:translateY(-4px)}
+.carta i{display:block;height:44px;margin-bottom:4px;background:#fbd5df;clip-path:polygon(0 0,100% 0,50% 100%)}
+.carta span{display:block;color:var(--rosa)}
+.carta.cheia{background:#f8d0dc}
+.carta.cheia i{background:#f1b7c8}
+dialog{width:min(640px,94vw);max-height:90dvh;border:0;padding:0;background:transparent;color:inherit}
+dialog::backdrop{background:#5c344366}
+dialog[open]{animation:abrir .7s ease}
+@keyframes abrir{from{opacity:0;transform:translateY(30px) rotateX(-40deg)}}
+#corpo{white-space:pre-wrap;overflow-wrap:anywhere;font:500 1.5rem/1.6 Caveat,cursive}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Céu estrelado */
+body{background:#000;color:#fbe4ea}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px,#fff 99%,transparent),
+    radial-gradient(1px 1px at 90px 140px,#fffc 99%,transparent),
+    radial-gradient(1.5px 1.5px at 160px 70px,#fff 99%,transparent),
+    radial-gradient(2px 2px at 40px 210px,#fff 99%,transparent),
+    radial-gradient(1px 1px at 230px 180px,#fffa 99%,transparent),
+    radial-gradient(2.5px 2.5px at 280px 260px,#fff 60%,transparent);
+  background-size:190px 170px,230px 250px,270px 230px,310px 290px,250px 210px,370px 330px}
+h1,h2,#contador b{color:#f6b8ca}
+.folha,.carta{color:var(--tinta)}
+.folha h2{color:var(--rosa)}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div aria-hidden="true">❀ ♡ ❀</div>
+  <h1>365 cartas, infinitas palavras e um amor inteiro guardado em cada uma delas.</h1>
+  <p>Algumas palavras foram escritas antes mesmo de poderem ser lidas. Cada carta guarda um sentimento, uma lembrança ou algo que merece ser dito. No dia 1º de janeiro de 2027, todas elas finalmente poderão ser abertas.</p>
+  <div id="contador" role="timer"></div>
+</header>
+
+<h2>Escrever uma cartinha</h2>
+<form class="folha" id="form">
+  <label for="num">Número da carta</label>
+  <select id="num"></select>
+  <label for="autor">Seu nome</label>
+  <input id="autor" maxlength="60" required>
+  <label for="senha">Palavra secreta desta carta</label>
+  <input id="senha" type="password" minlength="6" required autocomplete="off">
+  <small>Mínimo de 6 caracteres. Guarde bem: só com ela você revê ou edita a carta, e não há como recuperá-la.</small>
+  <button type="button" id="rever" hidden>Abrir minha carta para editar</button>
+  <label for="titulo">Título (opcional)</label>
+  <input id="titulo" maxlength="120">
+  <label for="texto">Sua carta</label>
+  <textarea id="texto" maxlength="20000" required></textarea>
+  <button class="principal">Guardar carta ♡</button>
+  <p id="aviso" role="status"></p>
+</form>
+
+<h2>O baú</h2>
+<p id="resumo" style="text-align:center"></p>
+<div id="grade"></div>
+</main>
+
+<dialog id="janela">
+  <article class="folha">
+    <h2 id="cab" style="margin-top:0"></h2>
+    <h3 id="sub"></h3>
+    <div id="corpo"></div>
+    <p id="ass" style="text-align:right"></p>
+    <button class="principal" onclick="janela.close()">Voltar à coleção</button>
+  </article>
+</dialog>
+
+<script>
+// PREENCHA com os dados do seu projeto Supabase:
+const URL_BANCO = "COLE_AQUI_A_PROJECT_URL";
+const CHAVE = "COLE_AQUI_A_CHAVE_PUBLICAVEL"; // nunca use a chave "secret" ou "service_role"
+
+const $ = id => document.getElementById(id);
+const nome = n => "Carta " + String(n).padStart(2,"0") + " ♡";
+const ABERTURA = Date.parse("2027-01-01T00:00:00-03:00");
+let cheias = new Set(), aberto = false, ajuste = 0;
+
+async function api(funcao, dados = {}) {
+  const r = await fetch(URL_BANCO.replace(/\/$/,"") + "/rest/v1/rpc/" + funcao, {
+    method: "POST",
+    headers: { apikey: CHAVE, "Content-Type": "application/json" },
+    body: JSON.stringify(dados)
+  });
+  const t = await r.text(), j = t ? JSON.parse(t) : null;
+  if (!r.ok) throw new Error(j?.message || "Não foi possível falar com o baú.");
+  return j;
+}
+
+for (let n = 1; n <= 365; n++) {
+  $("num").add(new Option(nome(n), n));
+  const b = document.createElement("button");
+  b.className = "carta";
+  b.innerHTML = "<i></i>Carta " + String(n).padStart(2,"0") + "<span>♡</span>";
+  b.onclick = () => abrir(n);
+  $("grade").append(b);
+}
+
+function pintar() {
+  [...$("grade").children].forEach((b, i) => {
+    const c = cheias.has(i+1);
+    b.classList.toggle("cheia", c);
+    b.setAttribute("aria-label", nome(i+1) + (c ? ", preenchida" : ", vazia"));
+    $("num").options[i].text = nome(i+1) + (c ? " (preenchida)" : "");
+  });
+  $("resumo").textContent = cheias.size + " de 365 cartas preenchidas (envelopes em rosa mais forte).";
+  $("rever").hidden = aberto || !cheias.has(+$("num").value);
+}
+
+async function atualizar() {
+  try {
+    const e = await api("estado");
+    ajuste = Date.parse(e.agora) - Date.now();
+    aberto = e.liberado;
+    cheias = new Set(e.preenchidas);
+    pintar();
+  } catch {
+    $("resumo").textContent = "O baú não respondeu. Confira a internet e a configuração do banco.";
+  }
+}
+
+function mostrar(n, titulo, texto, autor) {
+  $("cab").textContent = nome(n);
+  $("sub").textContent = titulo;
+  $("corpo").textContent = texto;
+  $("ass").textContent = autor ? "Com carinho, " + autor : "";
+  $("janela").showModal();
+}
+
+async function abrir(n) {
+  try {
+    const c = await api("ler", { p_numero: n });
+    mostrar(n, c?.titulo || "", c ? c.texto : "Esta cartinha ainda está em branco, esperando por palavras. ♡", c?.autor);
+  } catch (e) {
+    mostrar(n, "", e.message.startsWith("Ainda")
+      ? "Ainda não chegou a hora de abrir esta cartinha. Algumas palavras precisam esperar pelo momento certo. ♡"
+      : e.message);
+  }
+}
+
+// Rascunho neste aparelho, para nada se perder antes de salvar.
+const campos = ["num","autor","titulo","texto"];
+try {
+  const r = JSON.parse(localStorage.rascunho || "{}");
+  campos.forEach(c => { if (r[c]) $(c).value = r[c]; });
+} catch {}
+$("form").oninput = () => {
+  try { localStorage.rascunho = JSON.stringify(Object.fromEntries(campos.map(c => [c, $(c).value]))); } catch {}
+};
+
+$("num").onchange = () => {
+  $("titulo").value = $("texto").value = $("senha").value = $("aviso").textContent = "";
+  pintar();
+};
+
+$("rever").onclick = async () => {
+  try {
+    const c = await api("rever", { p_numero: +$("num").value, p_senha: $("senha").value });
+    ["titulo","texto","autor"].forEach(k => $(k).value = c[k]);
+    $("aviso").textContent = "Carta aberta só para você. Edite e guarde novamente.";
+  } catch (e) { $("aviso").textContent = e.message; }
+};
+
+$("form").onsubmit = async ev => {
+  ev.preventDefault();
+  const botao = ev.submitter; botao.disabled = true;
+  try {
+    const n = +$("num").value;
+    await api("salvar", { p_numero: n, p_titulo: $("titulo").value, p_texto: $("texto").value,
+      p_autor: $("autor").value, p_senha: $("senha").value });
+    $("titulo").value = $("texto").value = $("senha").value = "";
+    try { localStorage.removeItem("rascunho"); } catch {}
+    $("aviso").textContent = nome(n) + " guardada com carinho.";
+    await atualizar();
+  } catch (e) { $("aviso").textContent = e.message; }
+  botao.disabled = false;
+};
+
+function contar() {
+  const s = Math.max(0, Math.floor((ABERTURA - Date.now() - ajuste) / 1000));
+  if (!s) { $("contador").textContent = "Chegou o dia: as cartas podem ser abertas ♡"; if (!aberto) atualizar(); return; }
+  $("contador").innerHTML = [[s/86400,"dias"],[s/3600%24,"horas"],[s/60%60,"min"],[s%60,"seg"]]
+    .map(([v,r]) => "<div><b>" + Math.floor(v) + "</b>" + r + "</div>").join("");
+}
+
+pintar();
+atualizar().then(() => { contar(); setInterval(contar, 1000); });
+</script>
+</body>
+</html>
